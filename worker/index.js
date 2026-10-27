@@ -150,6 +150,13 @@ export function createWorker(index = mediaIndex, images = imageIndex) {
   return {
     async fetch(request, env) {
       const pathname = new URL(request.url).pathname;
+      // The homepage must also work for crawlers that do not send Accept: text/html.
+      if (pathname === "/" && ["GET", "HEAD"].includes(request.method)) {
+        const indexUrl = new URL(request.url);
+        indexUrl.pathname = "/index.html";
+        return env.ASSETS.fetch(new Request(indexUrl, request));
+      }
+
       if (["GET", "HEAD"].includes(request.method) && Object.hasOwn(index, pathname)) {
         return mediaResponse(request, env, index[pathname]);
       }

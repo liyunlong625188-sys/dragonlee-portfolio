@@ -9,6 +9,33 @@ import test from "node:test";
 import worker, { createWorker } from "../worker/index.js";
 import { createLargeVideoPreviewMiddleware } from "../scripts/large-video-preview.mjs";
 
+test("serves the homepage for crawlers without requiring HTML navigation headers", async () => {
+  for (const method of ["GET", "HEAD"]) {
+    for (const accept of [null, "*/*", "text/html"]) {
+      const calls = [];
+      const response = await worker.fetch(new Request("https://example.test/?source=google", {
+        method,
+        headers: accept === null ? {} : { accept },
+      }), {
+        ASSETS: {
+          fetch: async request => {
+            const url = new URL(request.url);
+            calls.push({ path: url.pathname, search: url.search, method: request.method });
+            return new Response(method === "HEAD" ? null : "<html>Dragonlee</html>", {
+              status: url.pathname === "/index.html" ? 200 : 404,
+              headers: { "content-type": "text/html" },
+            });
+          },
+        },
+      });
+      assert.equal(response.status, 200);
+      assert.deepEqual(calls, [{ path: "/index.html", search: "?source=google", method }]);
+      if (method === "HEAD") assert.equal(response.body, null);
+      else assert.equal(await response.text(), "<html>Dragonlee</html>");
+    }
+  }
+});
+
 test("serves existing static assets without a fallback", async () => {
   const calls = [];
   const response = await worker.fetch(new Request("https://example.test/assets/app.js"), {
