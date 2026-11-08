@@ -1,252 +1,69 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dragonlee</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/dragonlee-favicon.svg?v=1" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        background: #f2f2f2;
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: #f2f2f2;
-        color: #111;
-        font-family:
-          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          "PingFang SC", "Microsoft YaHei", sans-serif;
-      }
-
-      .pdf-page {
-        position: relative;
-        overflow: hidden;
-        width: min(100%, 1920px);
-        margin: 0 auto;
-        background: #fff;
-        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 24px 80px rgba(0, 0, 0, 0.12);
-      }
-
-      .pdf-page img {
-        position: relative;
-        z-index: 0;
-        display: block;
-        width: 100%;
-        height: auto;
-        opacity: 0;
-        transform: translateY(18px) scale(1.006);
-        transform-origin: top center;
-        animation: page-in 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
-      }
-
-      .grainient-effect {
-        position: absolute;
-        z-index: 1;
-        overflow: hidden;
-        background: #050505;
-        pointer-events: none;
-        opacity: 0;
-        transform-origin: center;
-        animation: grainient-in 1s cubic-bezier(0.2, 0.9, 0.2, 1) 0.55s forwards;
-      }
-
-      .grainient-bar {
-        left: calc(50 / 1920 * 100%);
-        top: calc(51 / 4945 * 100%);
-        width: calc(928 / 1920 * 100%);
-        height: calc(68 / 4945 * 100%);
-        transform: scaleX(0.94);
-      }
-
-      .grainient-orb {
-        left: calc(566 / 1920 * 100%);
-        top: calc(163 / 4945 * 100%);
-        width: calc(412 / 1920 * 100%);
-        aspect-ratio: 1;
-        border-radius: 999px;
-        transform: scale(0.84);
-      }
-
-      .grainient-effect canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .grainient-orb::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        box-shadow:
-          inset 0 18px 44px rgba(255, 255, 255, 0.08),
-          inset 0 -32px 58px rgba(0, 0, 0, 0.42);
-        pointer-events: none;
-      }
-
-      .section-mask {
-        position: absolute;
-        left: 0;
-        top: calc(var(--y) / 4945 * 100%);
-        z-index: 1;
-        width: calc(360 / 1920 * 100%);
-        height: calc(var(--h, 270) / 4945 * 100%);
-        background: #fff;
-        pointer-events: none;
-      }
-
-      .section-anchor {
-        position: absolute;
-        left: calc(50 / 1920 * 100%);
-        top: calc(var(--y) / 4945 * 100%);
-        z-index: 7;
-        width: calc(330 / 1920 * 100%);
-        pointer-events: none;
-        will-change: transform;
-      }
-
-      .section-number {
-        display: block;
-        color: #050505;
-        font-size: calc(var(--page-scale, 1) * 118px);
-        line-height: 0.78;
-        font-weight: 900;
-        letter-spacing: 0;
-      }
-
-      .section-title {
-        display: block;
-        margin-top: calc(var(--page-scale, 1) * 25px);
-        color: #050505;
-        font-size: calc(var(--page-scale, 1) * 19px);
-        line-height: 1.1;
-        font-weight: 800;
-      }
-
-      .hero-reveal {
-        position: absolute;
-        inset: 0 0 auto;
-        z-index: 2;
-        height: min(32.6vw, 626px);
-        pointer-events: none;
-        background: #fff;
-        transform-origin: right center;
-        animation: hero-reveal 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.3s forwards;
-      }
-
-      .hero-reveal::after {
-        content: "";
-        position: absolute;
-        inset: 0 0 0 auto;
-        width: min(1.4vw, 26px);
-        background: #050505;
-        transform: scaleY(0);
-        transform-origin: top center;
-        animation: reveal-edge 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.28s forwards;
-      }
-
-      @keyframes page-in {
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      @keyframes hero-reveal {
-        to {
-          transform: translateX(104%);
-        }
-      }
-
-      @keyframes reveal-edge {
-        45%,
-        100% {
-          transform: scaleY(1);
-        }
-      }
-
-      @keyframes grainient-in {
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @media (max-width: 720px) {
-        html,
-        body {
-          background: #fff;
-        }
-
-        .pdf-page {
-          box-shadow: none;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .pdf-page img {
-          opacity: 1;
-          transform: none;
-          animation: none;
-        }
-
-        .hero-reveal {
-          display: none;
-        }
-
-        .grainient-effect {
-          opacity: 1;
-          transform: none;
-          animation: none;
-        }
-
-        .section-anchor {
-          transition: none;
-        }
-      }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dragonlee — Resume</title>
+    <meta name="description" content="Dragonlee 李云龙的简历：产品设计、品牌设计、系统体验与团队管理经历。">
+    <link rel="icon" type="image/svg+xml" href="/assets/dragonlee-favicon.svg?v=1">
+    <link rel="canonical" href="https://dragonlee.me/resume.html">
+    <link rel="stylesheet" href="/resume-site/resume.css">
   </head>
   <body>
-    <main class="pdf-page" aria-label="Dragonlee PDF 原稿网页复刻">
-      <h1 class="sr-only">Dragonlee 李云龙 Product Designer & Builder</h1>
-      <img
-        src="/resume-site/assets/pdf-preview/sips-render-edited.png"
-        alt="Dragonlee 李云龙的 Product Designer & Builder 简历与作品集 PDF 原稿网页复刻"
-        width="1920"
-        height="4945"
-      />
-      <div class="section-mask" style="--y: 660" aria-hidden="true"></div>
-      <div class="section-mask" style="--y: 2210" aria-hidden="true"></div>
-      
-      <div class="section-anchor" style="--y: 693" data-y="693" data-next="2243" aria-hidden="true">
-        <span class="section-number">01</span>
-        <span class="section-title">Basic Information</span>
-      </div>
-      <div class="section-anchor" style="--y: 2243" data-y="2243" data-next="4945" aria-hidden="true">
-        <span class="section-number">02</span>
-        <span class="section-title">Work Experience</span>
-      </div>
-      <div class="grainient-effect grainient-bar" aria-hidden="true"></div>
-      <div class="grainient-effect grainient-orb" aria-hidden="true"></div>
-      <div class="hero-reveal" aria-hidden="true"></div>
+    <main class="resume-page" aria-label="Dragonlee 简历" data-node-id="101:118">
+      <h1 class="sr-only">Dragonlee 李云龙 — Product Designer &amp; Builder</h1>
+      <header class="resume-hero" data-node-id="101:119">
+        <div class="hero-mark" data-node-id="101:120" aria-hidden="true">
+          <div class="grainient-effect grainient-bar" data-node-id="101:121"></div>
+          <div class="grainient-effect grainient-orb" data-node-id="101:122"></div>
+        </div>
+        <address class="hero-contact" data-node-id="101:123">
+          <div data-node-id="101:124">
+            <p>Product Designer &amp; Builder</p>
+            <p>设计网站 <a href="https://dragonlee.me/" target="_blank" rel="noopener noreferrer">dragonlee.me</a></p>
+            <p>李云龙 / Dragonlee</p>
+            <p><a class="phone" href="tel:17620336622">17620336622</a></p>
+          </div>
+        </address>
+        <div class="hero-reveal" aria-hidden="true"></div>
+      </header>
+      <div class="section-rule-slot" aria-hidden="true"><img class="section-rule" data-node-id="101:125" src="/resume-site/assets/figma-20261108/section-rule.svg" width="1920" height="1" alt=""></div>
+      <section id="basic-information" class="resume-section basic-information" aria-labelledby="basic-heading" data-node-id="101:126">
+        <h2 id="basic-heading" class="section-anchor" data-node-id="101:127"><span class="section-number" data-node-id="101:128">01</span><span class="section-title" data-node-id="101:129">Basic Information</span></h2>
+        <div class="section-content" data-node-id="101:130">
+          <div class="resume-content" data-node-id="101:131">
+            <p>个人简介：</p>
+            <div class="resume-copy" data-node-id="101:134"><p>拥有十余年设计实战经验，曾任 OPPO ColorOS 版本 UX 代表及阿里巴巴夸克高级体验设计师。擅长从业务战略出发，统筹系统美学、产品体验与品牌建设，兼具全链路设计能力与团队管理经验。</p><p>在 OPPO 负责 ColorOS 多代版本美学规划与体验统筹，主导 AI 品牌及系统应用设计，探索折叠屏交互创新；在阿里巴巴推动夸克核心体验改版与创新业务品牌建设。秉持“在复杂中建立秩序，用极简诠释丰富”的理念，持续实践 AI 驱动的设计工作流，提升设计质量与迭代效率。</p><p>曾任 UXPA 设计峰会评委、IXDC 演讲嘉宾，荣获红点设计奖，拥有多项设计专利。</p></div>
+            <div class="resume-copy" data-node-id="101:135"><p>核心竞争力</p><ul><li>系统化设计思维：深度驱动 OS 级设计系统的全生命周期建设。擅长从设计美学视角定义全局视觉语言，并将其解构为严谨的设计原则（Design Principles）与原子化资产（Design System）。</li><li>新形态交互探索：折叠屏、卷轴屏及多设备协同（Cross-device）的深度交互预研与标准制定。</li><li>品牌 IP 全链路设计：从视觉 DNA 提取到 3D/动效/传播的全场景品牌塑造，强化产品的辨识度与情感联结。</li><li>AI 体验革新实践：搭建端到端自动化设计工作流（Figma Tokens Studio → GitHub Sync → Style Dictionary → 多端 Code），实现设计稿发布即多端交付；推动产品、设计、研发在统一环境共创迭代，驱动体验设计师向产品设计工程师角色跃迁。</li></ul></div>
+            <div class="resume-copy" data-node-id="101:137"><p>行业影响力与荣誉</p><ul><li>行业评审/嘉宾：UXPA 设计峰会专业专家评委 (2024)、IXDC 国际体验设计大会分享嘉宾 (2019/2023)、3Xone 设计分享嘉宾 。</li><li>奖项荣誉：2021 德国红点奖（Red Dot Award）、2022 设计系统红点优胜奖、ColorOS 版本之星、2020-2022 多次获评优秀团队/业务伙伴 。</li><li>知识产权：持有5项产品设计专利，主导折叠屏及系统设计规范 。</li><li>社区影响力：Dribbble 早期人气设计师（粉丝 1.5w+），作品多次被收录于行业设计趋势报告 。</li></ul></div>
+          </div>
+        </div>
+      </section>
+      <div class="section-rule-slot" aria-hidden="true"><img class="section-rule" data-node-id="101:138" src="/resume-site/assets/figma-20261108/section-rule.svg" width="1920" height="1" alt=""></div>
+      <section id="work-experience" class="resume-section work-experience" aria-labelledby="work-heading" data-node-id="101:139">
+        <h2 id="work-heading" class="section-anchor" data-node-id="101:140"><span class="section-number" data-node-id="101:141">02</span><span class="section-title" data-node-id="101:142">Work Experience</span></h2>
+        <div class="section-content" data-node-id="101:143">
+          <div class="resume-content" data-node-id="101:144">
+            <p>工作经历</p>
+            <article class="resume-job" data-node-id="101:146"><div class="resume-copy" data-node-id="101:147"><p>Momcoay 路特创新 生态设计负责人  2026.06 - 至今   深圳</p></div>
+<div class="resume-copy" data-node-id="101:148"><p>围绕公司女性健康管理平台战略，建立统一、高质量、可持续的产品体验能力，APP 生态设计组将从用户理解、系统架构、情感化体验、AI 体验赋能、团队与组织能力建设五个方向拆解落地，推动 APP 从单一工具型产品，逐步升级为覆盖女性健康全周期、具备智能化、个性化与可信赖服务能力的平台型产品。</p></div></article>
+            <article class="resume-job" data-node-id="116:2"><div class="resume-copy" data-node-id="116:3"><p>OPPO ColorOS 版本UX代表 / 高级UI设计师  2020.08 - 2026.06   深圳</p></div>
+<div class="resume-copy" data-node-id="116:4"><p>ColorOS 版本美学与体验统筹 (UX代表)</p><ul><li>作为核心版本代表，全权负责 OS12 - OS16 的版本美学规划与体验看护。建立“点-线-面-体”的系统化设计框架，打通从设计洞察、趋势分析、Workshop共创到市场营销的全链路闭环，确保设计方案的高保真落地与品牌传达的一致性。</li><li>负责 OS14.1 高端视觉设计支撑及 OS15/16 前瞻性美学设计规划，引领系统设计语言演进。</li></ul></div>
+<div class="resume-copy" data-node-id="116:5"><p>OPPO AI 品牌与全场景体验构建</p><ul><li>主导 OPPO AI 品牌形象、IP角色及系统级应用的设计落地。定义全场景 OS AI 体验范式，统一小布助手及系统 AI 功能的用户触点，成功推动 AI 品牌认知的建立与体验一致性。</li></ul></div>
+<div class="resume-copy" data-node-id="116:6"><p>折叠屏与新形态交互创新</p><ul><li>针对折叠屏形态特性，输出精品化创新方案，解决异形屏适配痛点：Find N3 Flip (OS13.2 “火烈鸟”项目)：灵动外屏视觉设计，定义折叠屏交互美学；Find N4 Fold (OS14.1 “鹘鹰”项目)：负责大屏应用精品化创新方案，提升大屏生产力与沉浸感。</li></ul></div>
+<div class="resume-copy" data-node-id="116:7"><p>设计管理与团队效能</p><ul><li>制定版本美学验收标准，推动设计中台建设。通过标准化流程与工具沉淀，显著提升团队设计产出效率与协作质量。</li></ul></div></article>
+            <article class="resume-job" data-node-id="101:152"><div class="resume-copy" data-node-id="101:153"><p>Alibaba  夸克 (Quark) 高级体验设计师  2019.03 - 2020.06   杭州</p></div>
+<div class="resume-copy" data-node-id="101:154"><p>夸克 APP 核心链路重构</p><ul><li>主导夸克 APP 核心功能改版。坚持“极简高效”的设计理念，重塑产品视觉调性，剔除冗余干扰，显著提升了用户的浏览体验深度与核心留存率。</li></ul></div>
+<div class="resume-copy" data-node-id="101:155"><p>创新业务品牌体系 0-1 搭建</p><ul><li>负责夸克品牌物料体系搭建。通过夸克宝宝情感化设计、以及0-1产品物区品牌及产品设计、古桃品牌及产品设计、双十一设计等，成功强化品牌“年轻化、智能化”的用户认知。</li></ul></div></article>
+            <article class="resume-job" data-node-id="101:156"><div class="resume-copy" data-node-id="101:157"><p>租租车  国际租车UXD管理 / 高级体验设计师  2018.04 - 2018.12   广州</p><ul><li>设计管理 (Team Lead)带领 8人 设计团队，全面负责国际租车业务线的全链路体验设计。建立标准化的团队协作流程与设计规范，有效提升了设计产出的质量与跨部门研发效率。</li></ul></div></article>
+            <article class="resume-job" data-node-id="101:158"><div class="resume-copy" data-node-id="101:159"><p>浩瀚汇通  设计主管 2017.05 - 2018.04 | 广州</p><ul><li>负责 P2P 金融产品的 UI 设计与 5人 团队管理。统筹 APP 版本迭代、品牌插画绘制及高频运营活动设计，有效平衡了金融产品的严谨性与营销转化的活跃度。</li></ul></div></article>
+            <article class="resume-job" data-node-id="101:160"><div class="resume-copy" data-node-id="101:161"><p>中业兴融   高级UI / 插画设计师 2016.08 - 2017.05  广州</p><ul><li>负责金融产品的核心 UI 设计。主动建立组件库规范，统一界面视觉语言，大幅提升了设计复用率与开发还原效率。</li></ul></div></article>
+            <article class="resume-job" data-node-id="101:162"><div class="resume-copy" data-node-id="101:163"><p>PPmoney  UI / 插画设计师 2015.11 - 2016.08  广州</p></div></article>
+            <article class="resume-job" data-node-id="101:164"><div class="resume-copy" data-node-id="101:165"><p>香江集团金海马商城  | 管培生 实习</p></div></article>
+          </div>
+        </div>
+      </section>
+      <div class="section-rule-slot" aria-hidden="true"><img class="section-rule" data-node-id="101:166" src="/resume-site/assets/figma-20261108/section-rule.svg" width="1920" height="1" alt=""><img class="section-rule" data-node-id="101:233" src="/resume-site/assets/figma-20261108/section-rule.svg" width="1920" height="1" alt=""><img class="section-rule" data-node-id="101:234" src="/resume-site/assets/figma-20261108/section-rule.svg" width="1920" height="1" alt=""></div>
     </main>
     <script>
       const grainientTargets = document.querySelectorAll(".grainient-effect");
@@ -511,42 +328,11 @@ void main(){
         });
       }
 
-      const pdfPage = document.querySelector(".pdf-page");
-      const sectionAnchors = [...document.querySelectorAll(".section-anchor")];
-      const sourceWidth = 1920;
-      let ticking = false;
 
-      const updateSectionAnchors = () => {
-        const rect = pdfPage.getBoundingClientRect();
-        const pageTop = window.scrollY + rect.top;
-        const scale = rect.width / sourceWidth;
-        const stickyTop = 24;
-        const viewportTopSource = (window.scrollY + stickyTop - pageTop) / Math.max(scale, 0.001);
-
-        document.documentElement.style.setProperty("--page-scale", scale);
-
-        sectionAnchors.forEach((anchor) => {
-          const sourceY = Number(anchor.dataset.y);
-          const nextY = Number(anchor.dataset.next);
-          const heightSource = anchor.offsetHeight / Math.max(scale, 0.001);
-          const maxY = Math.max(sourceY, nextY - heightSource - 96);
-          const targetY = Math.min(Math.max(sourceY, viewportTopSource), maxY);
-          anchor.style.transform = `translateY(${Math.max(0, (targetY - sourceY) * scale)}px)`;
-        });
-
-        ticking = false;
-      };
-
-      const requestSectionUpdate = () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateSectionAnchors);
-        }
-      };
-
-      window.addEventListener("scroll", requestSectionUpdate, { passive: true });
-      window.addEventListener("resize", requestSectionUpdate);
-      updateSectionAnchors();
+      const resumePage = document.querySelector('.resume-page');
+      const updatePageScale = () => resumePage.style.setProperty('--page-scale', resumePage.clientWidth / 1920);
+      new ResizeObserver(updatePageScale).observe(resumePage);
+      updatePageScale();
     </script>
   </body>
 </html>

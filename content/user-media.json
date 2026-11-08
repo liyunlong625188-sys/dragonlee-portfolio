@@ -12115,56 +12115,6 @@
           "video": false
         }
       ]
-    },
-    {
-      "projectId": 88,
-      "source": "/Users/dragonlee/Downloads/xbd-downloader/horizontal history_2026-10-14_012747_i_6297.mp4",
-      "sourceBytes": 4662585,
-      "sourceSha256": "67dee249fadb46b7b03f2a20b03f60fb0906d596e5a1d3b1bd0415c77963d936",
-      "type": "original-video-with-derived-poster",
-      "title": "personal agent",
-      "year": "",
-      "displayMetadata": "User supplied the project name personal agent; year not provided.",
-      "tileRatio": 1.25,
-      "video": {
-        "path": "assets/personal-agent/video.mp4",
-        "width": 1080,
-        "height": 1350,
-        "bytes": 4662585,
-        "sha256": "67dee249fadb46b7b03f2a20b03f60fb0906d596e5a1d3b1bd0415c77963d936",
-        "video": true,
-        "hasAudio": false,
-        "posterTime": 1,
-        "durationSeconds": 22.016666666666666,
-        "originalBytesPreserved": true
-      },
-      "poster": {
-        "path": "assets/personal-agent/poster.jpg",
-        "width": 1080,
-        "height": 1350,
-        "bytes": 140728,
-        "sha256": "9be4523fa992d529251642a169a7480eea2daa01b217e62fa08c476607774249",
-        "video": false,
-        "timeSeconds": 1
-      },
-      "outputs": [
-        {
-          "path": "assets/personal-agent/video.mp4",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 4662585,
-          "sha256": "67dee249fadb46b7b03f2a20b03f60fb0906d596e5a1d3b1bd0415c77963d936",
-          "video": true
-        },
-        {
-          "path": "assets/personal-agent/poster.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 140728,
-          "sha256": "9be4523fa992d529251642a169a7480eea2daa01b217e62fa08c476607774249",
-          "video": false
-        }
-      ]
     }
   ],
   "companyCards": [
@@ -12197,20 +12147,59 @@
       "type": "static-website",
       "sourceWebsite": null,
       "sourceHtml": {
-        "source": "/Users/dragonlee/Documents/自我介绍/Dragonlee-site-latest 3/index.html",
-        "bytes": 17593,
-        "sha256": "fe36df8fe0717801c1956c7f31ab49b09e1634049d3e6314df2d9da5fa37e2a4"
+        "source": "Figma node 101:118, implemented as semantic HTML and CSS"
       },
       "servedHtml": {
         "path": "resume.html",
-        "bytes": 17367,
-        "sha256": "c3d7ab593b66d629d5adf644c7fe7af81e04fc7c055c549cab325ddf98dbbc31",
+        "bytes": 20456,
+        "sha256": "557eabaf1c9e05e3f26fe9e83aa18a97e4839f641f2dbb745bf2f08a68f0941b",
         "changes": [
-          "Replace resume with user supplied Dragonlee-.pdf.",
-          "Match page height and two section anchors; preserve header animation."
+          "Update resume from the supplied Figma frame, including Momcoay and OPPO role dates.",
+          "Render selectable text with responsive layout and sticky section labels.",
+          "Preserve existing header animation and local hosting for all assets."
         ]
       },
       "resources": [
+        {
+          "path": "resume-site/resume.css",
+          "role": "resume-stylesheet",
+          "bytes": 6443,
+          "sha256": "fa93086746c19fdc632f65c9e336490a4c6c88d6177e4728844f0677f9751f07",
+          "copiedOriginal": true
+        },
+        {
+          "path": "resume-site/assets/figma-20261108/section-rule.svg",
+          "role": "figma-divider",
+          "bytes": 238,
+          "sha256": "4376c06f5ad2e01176154a6320c964327885291ce76d8bdfdb5f034f753e4c85",
+          "copiedOriginal": true
+        },
+        {
+          "path": "resume-site/assets/figma-20261108/inter-bold.ttf",
+          "role": "local-font",
+          "bytes": 326468,
+          "sha256": "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c",
+          "copiedOriginal": true
+        },
+        {
+          "path": "resume-site/assets/figma-20261108/Inter-OFL.txt",
+          "role": "font-license",
+          "bytes": 4377,
+          "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+          "copiedOriginal": true
+        }
+      ],
+      "previousVersionArchive": "../evidence/resume-figma-20261108/before",
+      "updatedAt": "2026-11-08",
+      "sourceFigma": {
+        "url": "https://www.figma.com/design/mX5C5WRSnVlC5pnh46OBjN/作品集?node-id=101-118",
+        "fileKey": "mX5C5WRSnVlC5pnh46OBjN",
+        "nodeId": "101:118",
+        "width": 1920,
+        "height": 5324.60009765625,
+        "sessionId": "07632f9f-7f1b-483e-913d-02e109e805b9"
+      },
+      "archivedResources": [
         {
           "source": "/Users/dragonlee/Desktop/Dragonlee-.pdf",
           "path": "resume-site/assets/pdf-preview/sips-render-edited.png",
@@ -12230,10 +12219,7 @@
           "sha256": "b8d9ec6dd9646fe22278c4df1620f21c97865774439440bb3d656cf8a5b152ff",
           "copiedOriginal": true
         }
-      ],
-      "previousVersionArchive": "../evidence/resume-update-20261023/before",
-      "sourcePdf": "/Users/dragonlee/Desktop/Dragonlee-.pdf",
-      "updatedAt": "2026-10-23"
+      ]
     }
   ]
 }

@@ -1,0 +1,205 @@
+@font-face {
+  font-family: "Inter Resume";
+  src: url("/resume-site/assets/figma-20261108/inter-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html { background: #f2f2f2; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #1e2939;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  -webkit-text-size-adjust: 100%;
+}
+p, h1, h2, ul { margin: 0; }
+a { color: inherit; text-underline-offset: .12em; }
+a:focus-visible { outline: 2px solid #3278d6; outline-offset: 4px; }
+.resume-page {
+  --u: min(.052083333333vw, 1px);
+  width: min(100%, 1920px);
+  margin: 0 auto;
+  position: relative;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 5%), 0 24px 80px rgb(0 0 0 / 12%);
+  animation: page-in .9s cubic-bezier(.2, .9, .2, 1) both;
+}
+.resume-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(180 * var(--u));
+  padding: calc(50 * var(--u));
+  overflow: hidden;
+}
+.hero-mark {
+  flex: 0 0 calc(928.8 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(43 * var(--u));
+}
+.grainient-effect {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  animation: grainient-in 1s cubic-bezier(.2, .9, .2, 1) .55s forwards;
+}
+.grainient-bar {
+  width: 100%;
+  height: calc(68.8 * var(--u));
+  transform: scaleX(.94);
+}
+.grainient-orb {
+  width: calc(412.8 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: scale(.84);
+}
+.grainient-effect canvas { display: block; width: 100%; height: 100%; }
+.grainient-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 18px 44px rgb(255 255 255 / 8%), inset 0 -32px 58px rgb(0 0 0 / 42%);
+  pointer-events: none;
+}
+.hero-contact {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: calc(50 * var(--u)) calc(140 * var(--u));
+  color: #1a1a1a;
+  font-size: calc(28 * var(--u));
+  font-style: normal;
+  line-height: calc(40 * var(--u));
+  text-align: right;
+  white-space: nowrap;
+}
+.hero-contact .phone { text-decoration: none; }
+.hero-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  pointer-events: none;
+  transform-origin: right center;
+  animation: hero-reveal 1.15s cubic-bezier(.76, 0, .24, 1) .3s forwards;
+}
+.hero-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(1.4vw, 26px);
+  background: #050505;
+  transform: scaleY(0);
+  transform-origin: top center;
+  animation: reveal-edge .7s cubic-bezier(.2, .9, .2, 1) .28s forwards;
+}
+.section-rule-slot { position: relative; height: 0; }
+.section-rule {
+  position: absolute;
+  top: calc(-1 * var(--u));
+  left: 0;
+  display: block;
+  transform: scale(var(--page-scale, 1));
+  transform-origin: top left;
+  pointer-events: none;
+}
+.resume-section {
+  display: grid;
+  grid-template-columns: calc(242 * var(--u)) minmax(0, 1fr);
+  align-items: start;
+  padding: calc(50 * var(--u));
+  scroll-margin-top: 24px;
+}
+.section-anchor {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  color: #000;
+}
+.section-number {
+  display: block;
+  font-size: calc(170 * var(--u));
+  font-weight: 700;
+  line-height: calc(159 * var(--u));
+  letter-spacing: 0;
+}
+.section-title {
+  display: block;
+  font-family: "Inter Resume", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: calc(23.65 * var(--u));
+  font-weight: 700;
+  line-height: calc(38.431 * var(--u));
+  letter-spacing: calc(.7298 * var(--u));
+  white-space: nowrap;
+}
+.section-content {
+  min-width: 0;
+  padding: calc(160 * var(--u)) calc(140 * var(--u)) calc(160 * var(--u)) calc(275 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(40 * var(--u));
+  text-align: justify;
+}
+.basic-information .section-content { min-height: calc(1530 * var(--u)); }
+.work-experience .section-content { min-height: calc(2970 * var(--u)); }
+.resume-content { display: flex; flex-direction: column; gap: calc(110 * var(--u)); }
+.resume-job { display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.resume-job > .resume-copy:first-child > p:first-child { white-space: pre-wrap; }
+.resume-copy ul { padding-inline-start: calc(36 * var(--u)); list-style: disc; }
+.resume-copy p, .resume-copy li { overflow-wrap: break-word; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes grainient-in { to { opacity: 1; transform: none; } }
+@keyframes hero-reveal { to { transform: translateX(104%); } }
+@keyframes reveal-edge { 45%, 100% { transform: scaleY(1); } }
+
+@media (max-width: 960px) {
+  html, body { background: #fff; }
+  .resume-page { box-shadow: none; }
+  .resume-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; min-height: 190px; }
+  .hero-mark { width: 100%; gap: 16px; }
+  .grainient-bar { height: 14px; }
+  .grainient-orb { width: 44.444444%; }
+  .hero-contact { padding: 0; font-size: clamp(10px, 1.85vw, 14px); line-height: 1.6; }
+  .resume-section { grid-template-columns: 1fr; gap: 40px; padding: 32px 24px 56px; }
+  .section-anchor { position: static; display: flex; align-items: baseline; gap: 18px; }
+  .section-number { font-size: 64px; line-height: 1; }
+  .section-title { font-size: 13px; line-height: 1.5; letter-spacing: .4px; }
+  .section-content { padding: 0; font-size: 15px; line-height: 1.8; }
+  .basic-information .section-content, .work-experience .section-content { min-height: 0; }
+  .resume-content { gap: 40px; }
+  .resume-job { gap: 20px; }
+  .resume-copy ul { padding-inline-start: 1.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .resume-page, .grainient-effect { animation: none; opacity: 1; transform: none; }
+  .hero-reveal { display: none; }
+}
+@media print {
+  html, body { background: #fff; }
+  .resume-page { box-shadow: none; animation: none; }
+  .hero-reveal, .grainient-effect canvas { display: none; }
+  .grainient-effect { opacity: 1; transform: none; animation: none; }
+  .section-anchor { position: static; }
+}

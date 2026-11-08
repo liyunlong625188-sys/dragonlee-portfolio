@@ -557,6 +557,14 @@
     {
       "before": "document.title=`Dragonlee`",
       "after": "document.title=`Dragonlee — Product Designer & Builder`"
+    },
+    {
+      "before": "{\"id\":88,\"title\":\"personal agent\",\"year\":\"\",\"text\":\"\",\"credits\":[],\"links\":[],\"items\":[{\"key\":\"personal-agent/video.mp4\",\"tile\":88,\"src\":\"/assets/personal-agent/video.mp4\",\"w\":1080,\"h\":1350,\"video\":true,\"poster\":\"/assets/personal-agent/poster.jpg\"}]},{\"id\":76,\"title\":\"Foldable File Manager\",\"year\":\"2023\",\"text\":\"ColorOS 14.1 · Foldable app experience.\",\"credits\":[],\"links\":[],\"items\":[{\"key\":\"foldable-demo-76/video\",\"tile\":76,\"src\":\"/assets/coloros-14-1-demo-canvas.svg\",\"w\":1280,\"h\":720,\"video\":false,\"screenVideo\":{\"src\":\"/assets/coloros-14-1-demo-02.mp4\",\"poster\":\"/assets/coloros-14-1-demo-02-poster.png\",\"w\":2210,\"h\":2352,\"left\":30.972576530612244,\"top\":14,\"width\":38.05484693877551,\"height\":72,\"radius\":\"7% / 6.5%\"}}]}",
+      "after": "{\"id\":76,\"title\":\"Foldable File Manager\",\"year\":\"2023\",\"text\":\"ColorOS 14.1 · Foldable app experience.\",\"credits\":[],\"links\":[],\"items\":[{\"key\":\"foldable-demo-76/video\",\"tile\":76,\"src\":\"/assets/coloros-14-1-demo-canvas.svg\",\"w\":1280,\"h\":720,\"video\":false,\"screenVideo\":{\"src\":\"/assets/coloros-14-1-demo-02.mp4\",\"poster\":\"/assets/coloros-14-1-demo-02-poster.png\",\"w\":2210,\"h\":2352,\"left\":30.972576530612244,\"top\":14,\"width\":38.05484693877551,\"height\":72,\"radius\":\"7% / 6.5%\"}}]}"
+    },
+    {
+      "before": "{\"id\":88,\"ratio\":1.25,\"label\":\"personal agent\",\"year\":\"\",\"title\":\"personal-agent\",\"video\":\"/assets/personal-agent/video.mp4\",\"poster\":\"/assets/personal-agent/poster.jpg\"},{\"id\":76,\"ratio\":1.0642533936651584,\"label\":\"Foldable File Manager\",\"year\":\"2023\",\"title\":\"foldable-demo-76\",\"video\":\"/assets/coloros-14-1-demo-02.mp4\",\"poster\":\"/assets/coloros-14-1-demo-02-poster.png\"}",
+      "after": "{\"id\":76,\"ratio\":1.0642533936651584,\"label\":\"Foldable File Manager\",\"year\":\"2023\",\"title\":\"foldable-demo-76\",\"video\":\"/assets/coloros-14-1-demo-02.mp4\",\"poster\":\"/assets/coloros-14-1-demo-02-poster.png\"}"
     }
   ]
 }

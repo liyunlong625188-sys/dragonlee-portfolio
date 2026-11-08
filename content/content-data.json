@@ -2646,25 +2646,6 @@
       ]
     },
     {
-      "id": 88,
-      "title": "personal agent",
-      "year": "",
-      "text": "",
-      "credits": [],
-      "links": [],
-      "items": [
-        {
-          "key": "personal-agent/video.mp4",
-          "tile": 88,
-          "src": "/assets/personal-agent/video.mp4",
-          "w": 1080,
-          "h": 1350,
-          "video": true,
-          "poster": "/assets/personal-agent/poster.jpg"
-        }
-      ]
-    },
-    {
       "id": 76,
       "title": "Foldable File Manager",
       "year": "2023",
@@ -4512,15 +4493,6 @@
       "poster": "/assets/video-project-87/poster.jpg"
     },
     {
-      "id": 88,
-      "ratio": 1.25,
-      "label": "personal agent",
-      "year": "",
-      "title": "personal-agent",
-      "video": "/assets/personal-agent/video.mp4",
-      "poster": "/assets/personal-agent/poster.jpg"
-    },
-    {
       "id": 76,
       "ratio": 1.0642533936651584,
       "label": "Foldable File Manager",
@@ -5021,13 +4993,6 @@
         "text": "",
         "credits": "",
         "links": ""
-      },
-      "88": {
-        "title": "personal agent",
-        "year": "",
-        "text": "",
-        "credits": "",
-        "links": ""
       }
     },
     "tiles": {
@@ -5202,10 +5167,6 @@
       },
       "87": {
         "label": "",
-        "year": ""
-      },
-      "88": {
-        "label": "personal agent",
         "year": ""
       }
     },
