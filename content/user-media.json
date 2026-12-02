@@ -12152,11 +12152,12 @@
       "servedHtml": {
         "path": "resume.html",
         "bytes": 20456,
-        "sha256": "557eabaf1c9e05e3f26fe9e83aa18a97e4839f641f2dbb745bf2f08a68f0941b",
+        "sha256": "3d4ba4ac4d83de989354a566cc22eb90660788b04a53bcbc209b37a358ced312",
         "changes": [
           "Update resume from the supplied Figma frame, including Momcoay and OPPO role dates.",
           "Render selectable text with responsive layout and sticky section labels.",
-          "Preserve existing header animation and local hosting for all assets."
+          "Preserve existing header animation and local hosting for all assets.",
+          "Correct company name from Momcoay to Momcozy at user request."
         ]
       },
       "resources": [
@@ -12190,7 +12191,7 @@
         }
       ],
       "previousVersionArchive": "../evidence/resume-figma-20261108/before",
-      "updatedAt": "2026-11-08",
+      "updatedAt": "2026-12-02",
       "sourceFigma": {
         "url": "https://www.figma.com/design/mX5C5WRSnVlC5pnh46OBjN/作品集?node-id=101-118",
         "fileKey": "mX5C5WRSnVlC5pnh46OBjN",
