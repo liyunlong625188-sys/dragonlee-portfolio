@@ -9,25 +9,39 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJSON = filename => JSON.parse(readFileSync(path.join(root, 'content', filename), 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('search results consistency preserves the complete long-form source across readable sections', () => {
+test('search results consistency shows one original page and preserves all archived source sections', () => {
   const project = readJSON('content-data.json').projects.find(project => project.id === 72);
   const media = readJSON('user-media.json').replacements.find(project => project.projectId === 72);
   const sourceMap = readJSON('source-media-map.json');
-  assert.equal(project.items.length, media.sectionCount);
+  assert.equal(project.items.length, 1);
   assert.equal(project.year, '');
   assert.equal(media.pageCount, 1);
-  assert.equal(media.outputs.length, project.items.length);
+  assert.equal(media.sectionCount, 21);
+  assert.equal(media.outputs.length, media.sectionCount);
+  const [page] = project.items;
+  assert.equal(page.src, '/' + media.sourcePageRender.path);
+  assert.deepEqual({ ...sourceMap[page.key], key: page.key }, page);
+  assert.deepEqual([page.w, page.h], [1920, 22627]);
+  assert.equal(project.directUrl, '/projects/search-results-consistency/index.html');
+  assert.equal(media.page, project.directUrl);
+  const html = readFileSync(path.join(root, 'public', project.directUrl), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.equal(main.match(/<img\b/g).length, 1);
+  assert.ok(main.includes('src="../..' + page.src + '"'));
+  assert.doesNotMatch(html, /section-\d+\.png/);
   const original = readFileSync(path.join(root, 'public', media.sourcePageRender.path));
   assert.equal(original.readUInt32BE(16), 1920);
   assert.equal(original.readUInt32BE(20), 22627);
   assert.equal(media.sourcePageRender.bytes, original.length);
   assert.equal(media.sourcePageRender.sha256, hash(original));
   let previousBottom = 0;
-  for (const [index, item] of project.items.entries()) {
-    const output = media.outputs[index];
+  for (const [index, output] of media.outputs.entries()) {
+    const key = output.path.replace(/^assets\//, '');
+    const item = sourceMap[key];
+    assert.equal(item.tile, 72);
     const bytes = readFileSync(path.join(root, 'public', item.src));
     assert.equal(item.src, '/assets/search-results-consistency/section-' + String(index + 1).padStart(3, '0') + '.png');
-    assert.deepEqual({ ...sourceMap[item.key], key: item.key }, item);
+    assert.equal(output.path, 'assets/' + key);
     assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
     assert.equal(bytes.readUInt32BE(16), item.w);
     assert.equal(bytes.readUInt32BE(20), item.h);
@@ -78,6 +92,9 @@ test('search results consistency is synchronized across Work, runtime, editable 
   assert.ok(tileIndex < data.tiles.findIndex(tile => tile.id === 69));
   assert.deepEqual(data.tiles.filter(tile => [53, 52, 64, 66, 54].includes(tile.id)).map(tile => tile.id), [53, 52, 64, 66, 54]);
   assert.equal(project.title, 'Search Results Consistency');
+  assert.equal(tile.directUrl, project.directUrl);
+  assert.equal(editable.words[72].directUrl, project.directUrl);
+  assert.equal(editable.tiles[72].directUrl, project.directUrl);
   assert.equal(editable.words[72].title, project.title);
   assert.equal(editable.words[72].text, project.text);
   assert.equal(editable.tiles[72].label, tile.label);

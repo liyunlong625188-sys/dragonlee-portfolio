@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Search Results Consistency — Dragonlee</title>
+  <meta name="description" content="Typography, visual hierarchy and spacing principles for a more consistent, scannable search results experience.">
+  <link rel="canonical" href="https://dragonlee.me/projects/search-results-consistency/index.html">
+  <meta property="og:title" content="Search Results Consistency — Dragonlee">
+  <meta property="og:image" content="https://dragonlee.me/assets/search-results-consistency/cover.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/dragonlee-favicon.svg">
+  <script defer src="../work-link.js"></script>
+  <style>
+    @font-face {
+      font-family: Akademie;
+      src: url("../../assets/NBAkademieStd-EKHmxWeh.woff2") format("woff2");
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #0a090b;
+      background: #fff;
+      font: 18px/1.4 Akademie, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: max(min(4.45vw, 80px), 20px, env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding-block: calc(10px + env(safe-area-inset-top)) 10px;
+      background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    footer { padding-block: 16px calc(16px + env(safe-area-inset-bottom)); }
+    a, button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0;
+      color: inherit;
+      border: 0;
+      background: transparent;
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+    }
+    a img, button img { scale: .83; }
+    #zoom { margin-left: auto; margin-right: 14px; width: 44px; justify-content: center; }
+    [hidden] { display: none; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    main { overflow-x: auto; overscroll-behavior-x: contain; overflow-anchor: none; }
+    #artwork { display: block; margin-inline: auto; width: min(100%, 1120px); height: auto; }
+    main.interactive img { cursor: zoom-in; }
+    main.zoomed #artwork { width: clamp(960px, 160vw, 1920px); cursor: zoom-out; }
+    @media (hover: hover) {
+      a:hover, button:hover { opacity: .65; }
+    }
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      nav { padding-block: calc(2px + env(safe-area-inset-top)) 2px; }
+      #zoom { margin-right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a data-back-to-work href="../../#search-results-consistency"><img src="../ui-icons/icons/1942.svg" alt="">Work</a>
+    <button id="zoom" aria-controls="artwork" aria-label="Zoom in" title="Zoom in" hidden>
+      <img src="../ui-icons/icons/5305.svg" alt="">
+    </button>
+    <a href="../../">Dragonlee</a>
+  </nav>
+  <main aria-label="Search Results Consistency">
+    <img id="artwork" src="../../assets/search-results-consistency/page-001.png"
+         width="1920" height="22627" lang="zh-CN" alt="搜索结果页的统一性思考及方案，李云龙" fetchpriority="high">
+  </main>
+  <footer>
+    <a data-back-to-work href="../../#search-results-consistency"><img src="../ui-icons/icons/1942.svg" alt="">Work</a>
+    <button id="top">Back to top<img src="../ui-icons/icons/1930.svg" alt=""></button>
+  </footer>
+  <script>
+    const reader = document.querySelector('main')
+    const art = document.querySelector('#artwork')
+    const zoom = document.querySelector('#zoom')
+    const back = document.querySelector('nav a')
+
+    // Keep the point being read under the pointer when magnifying the long page.
+    function toggleZoom(x = innerWidth / 2, y = scrollY ? innerHeight / 2 : reader.offsetTop) {
+      const box = art.getBoundingClientRect()
+      const u = (x - box.left) / box.width
+      const v = (y - box.top) / box.height
+      const zoomed = reader.classList.toggle('zoomed')
+      zoom.title = zoomed ? 'Fit to width' : 'Zoom in'
+      zoom.setAttribute('aria-label', zoom.title)
+      zoom.querySelector('img').src = '../ui-icons/icons/' + (zoomed ? 5309 : 5305) + '.svg'
+      reader.scrollLeft = u * art.offsetWidth - x
+      window.scrollTo(0, reader.offsetTop + v * art.offsetHeight - y)
+    }
+    reader.classList.add('interactive')
+    zoom.hidden = false
+    zoom.addEventListener('click', () => toggleZoom())
+    art.addEventListener('click', event => toggleZoom(event.clientX, event.clientY))
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && reader.classList.contains('zoomed')) toggleZoom()
+    })
+    document.querySelector('#top').addEventListener('click', () => {
+      if (reader.classList.contains('zoomed')) toggleZoom()
+      window.scrollTo(0, 0)
+      back.focus({ preventScroll: true })
+    })
+  </script>
+</body>
+</html>

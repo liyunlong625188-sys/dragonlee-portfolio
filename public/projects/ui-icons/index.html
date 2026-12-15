@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>UI Icons — Dragonlee</title>
+  <meta name="description" content="Explore Dragonlee’s interface icons by category, search by name, and inspect the details on a pixel grid.">
+  <link rel="canonical" href="https://dragonlee.me/projects/ui-icons/index.html">
+  <meta property="og:title" content="UI Icons — Dragonlee">
+  <meta property="og:image" content="https://dragonlee.me/projects/ui-icons/cover.webp">
+  <meta property="og:url" content="https://dragonlee.me/projects/ui-icons/index.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/dragonlee-favicon.svg">
+  <link rel="preload" href="inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="icons.css">
+  <script defer src="../work-link.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="svg-source.js"></script>
+  <script defer src="icons.js"></script>
+</head>
+<body class="compact">
+  <nav class="byline bounds" aria-label="Portfolio">
+    <a class="back" id="back-to-work" data-back-to-work href="../../#ui-icons">
+      <img src="icons/1942.svg" alt="">Work
+    </a>
+    <a href="../../">Dragonlee</a>
+  </nav>
+  <header class="toolbar">
+    <div class="controls bounds">
+      <h1>UI Icons</h1>
+      <div class="search" role="search">
+        <img src="icons/2463.svg" alt="">
+        <input type="search" id="query" placeholder="Search icons" aria-label="Search icons" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-controls="catalog">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clear" aria-label="Clear search" hidden><img src="icons/2572.svg" alt=""></button>
+      </div>
+      <button id="browse" aria-haspopup="dialog" aria-controls="categories">
+        Categories<img src="icons/2036.svg" alt="">
+      </button>
+      <div class="views" role="group" aria-label="View">
+        <button id="list" aria-label="List with names" title="List with names" aria-pressed="false"><img src="icons/2390.svg" alt=""></button>
+        <button id="grid" aria-label="Icon grid" title="Icon grid" aria-pressed="true"><img src="icons/4358.svg" alt=""></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bounds">
+    <p id="status" class="visually-hidden" role="status"></p>
+    <div id="catalog" data-node-id="101:1778"></div>
+    <noscript>Enable JavaScript to browse the icon set.</noscript>
+    <div class="empty" hidden>
+      <h2>No icons found</h2>
+      <button id="reset">Clear search</button>
+    </div>
+  </main>
+  <footer class="bounds">
+    <a href="../../">Dragonlee</a>
+    <button id="top">Back to top<img src="icons/1930.svg" alt=""></button>
+  </footer>
+
+  <dialog id="categories" aria-labelledby="category-title">
+    <div class="dialog-header">
+      <h2 id="category-title">Categories</h2>
+      <button class="dismiss" aria-label="Close categories" autofocus><img src="icons/2572.svg" alt=""></button>
+    </div>
+    <nav id="jump" aria-label="Jump to category"></nav>
+  </dialog>
+
+  <dialog id="inspector" aria-labelledby="icon-title">
+    <div class="dialog-header">
+      <span id="meta"></span>
+      <button class="dismiss" aria-label="Close preview" autofocus><img src="icons/2572.svg" alt=""></button>
+    </div>
+    <div class="stage">
+      <div id="specimen"></div>
+      <button id="guides" aria-pressed="false" aria-label="Pixel grid" title="Pixel grid">
+        <img src="icons/4370.svg" alt="">
+      </button>
+    </div>
+    <h2 id="icon-title"></h2>
+    <div class="actions">
+      <button id="copy-code" disabled>Copy code</button>
+      <a id="save-svg" download><img src="icons/2184.svg" alt="">Save SVG</a>
+    </div>
+    <p id="copied" role="status" class="visually-hidden"></p>
+    <textarea id="manual-copy" rows="4" readonly spellcheck="false" aria-label="Select and copy SVG code" hidden></textarea>
+  </dialog>
+</body>
+</html>

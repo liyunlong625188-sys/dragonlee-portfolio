@@ -11,6 +11,8 @@ Dragonlee 的独立作品集，包含 Work、About、简历入口、项目连续
 - `index.html`：Dragonlee 页面元数据、字体预加载及根节点。
 - `src/main.jsx`：加载已有应用，由该应用挂载 React。
 - `public/assets/`：本地运行时、样式、字体和作品媒体。
+- [UI Icons](http://127.0.0.1:4174/projects/ui-icons/index.html) 从 [Work 卡片](http://127.0.0.1:4174/#ui-icons) 直接打开。源码在 `public/projects/ui-icons/`，`catalog.js` 保留 Figma 画板 `101:1778` 的 20 个分组、873 个图标条目及原始列序。相同素材复用本地 SVG，单个图标按节点 ID 定位，例如 `#icon-4893`。更新后用 `node --test tests/ui-icons.test.mjs` 校验目录和资源。
+- [Search Results Consistency](http://127.0.0.1:4174/projects/search-results-consistency/index.html) 从 [Work 卡片](http://127.0.0.1:4174/#search-results-consistency) 打开单页原稿，支持点按放大。原 21 段素材和校验信息保留在源码中。
 - `content/content-data.json`、`content/editable-content.json`：可读项目、首页条目及文字。
 - `content/user-media.json`：用户素材来源、播放版本、尺寸及校验信息。
 - `content/capture-manifest.json`：2026-10-15 统一品牌后建立的当前资源基线。

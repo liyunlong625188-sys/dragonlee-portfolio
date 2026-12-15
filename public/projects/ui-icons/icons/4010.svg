@@ -1,0 +1,5 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="compass">
+<path id="Icon" d="M3.58356 21.6L10.9479 8.71233M13.5781 8.71233L20.4164 21.6M4.36284 14.7616C6.29083 17.6643 9.11561 19.4959 12.2633 19.4959C15.4109 19.4959 18.2357 17.6643 20.1637 14.7616M12.263 3.71507C10.8104 3.71507 9.63288 4.89262 9.63288 6.34521C9.63288 7.79779 10.8104 8.97534 12.263 8.97534C13.7156 8.97534 14.8932 7.79779 14.8932 6.34521C14.8932 4.89262 13.7156 3.71507 12.263 3.71507ZM12.263 3.71507V2.4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>

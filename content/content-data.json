@@ -883,6 +883,30 @@
       ]
     },
     {
+      "id": 89,
+      "title": "UI Icons",
+      "year": "",
+      "text": "A collection of 873 interface icons across 20 categories. Browse the set, search by name, and inspect each icon on its pixel grid.",
+      "credits": [],
+      "links": [
+        [
+          "Browse icons",
+          "/projects/ui-icons/index.html"
+        ]
+      ],
+      "items": [
+        {
+          "key": "ui-icons/cover",
+          "tile": 89,
+          "src": "/projects/ui-icons/cover.webp",
+          "w": 1440,
+          "h": 1440,
+          "video": false
+        }
+      ],
+      "directUrl": "/projects/ui-icons/index.html"
+    },
+    {
       "id": 50,
       "title": "OPPO AI IP",
       "text": "",
@@ -3420,177 +3444,23 @@
       "year": "",
       "text": "Typography, visual hierarchy and spacing principles for a more consistent, scannable search results experience.",
       "credits": [],
-      "links": [],
+      "links": [
+        [
+          "Read case study",
+          "/projects/search-results-consistency/index.html"
+        ]
+      ],
       "items": [
         {
-          "key": "search-results-consistency/section-001.png",
+          "key": "search-results-consistency/page-001.png",
           "tile": 72,
-          "src": "/assets/search-results-consistency/section-001.png",
+          "src": "/assets/search-results-consistency/page-001.png",
           "w": 1920,
-          "h": 1076,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-002.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-002.png",
-          "w": 1920,
-          "h": 1189,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-003.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-003.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-004.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-004.png",
-          "w": 1920,
-          "h": 1064,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-005.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-005.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-006.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-006.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-007.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-007.png",
-          "w": 1920,
-          "h": 1074,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-008.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-008.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-009.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-009.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-010.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-010.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-011.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-011.png",
-          "w": 1920,
-          "h": 1088,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-012.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-012.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-013.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-013.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-014.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-014.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-015.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-015.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-016.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-016.png",
-          "w": 1920,
-          "h": 1067,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-017.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-017.png",
-          "w": 1920,
-          "h": 1153,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-018.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-018.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-019.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-019.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-020.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-020.png",
-          "w": 1920,
-          "h": 1080,
-          "video": false
-        },
-        {
-          "key": "search-results-consistency/section-021.png",
-          "tile": 72,
-          "src": "/assets/search-results-consistency/section-021.png",
-          "w": 1920,
-          "h": 876,
+          "h": 22627,
           "video": false
         }
-      ]
+      ],
+      "directUrl": "/projects/search-results-consistency/index.html"
     },
     {
       "id": 73,
@@ -4393,6 +4263,15 @@
       "poster": "/assets/oppo-ai-demo-poster.jpg"
     },
     {
+      "id": 89,
+      "ratio": 1,
+      "label": "UI Icons",
+      "year": "",
+      "title": "ui-icons",
+      "image": "/projects/ui-icons/cover.webp",
+      "directUrl": "/projects/ui-icons/index.html"
+    },
+    {
       "id": 50,
       "ratio": 1,
       "label": "OPPO AI IP",
@@ -4584,7 +4463,8 @@
       "label": "Search Results Consistency",
       "year": "",
       "title": "search-results-consistency",
-      "image": "/assets/search-results-consistency/cover.png"
+      "image": "/assets/search-results-consistency/cover.png",
+      "directUrl": "/projects/search-results-consistency/index.html"
     },
     {
       "id": 73,
@@ -4894,7 +4774,8 @@
         "year": "",
         "text": "Typography, visual hierarchy and spacing principles for a more consistent, scannable search results experience.",
         "credits": "",
-        "links": ""
+        "links": "Read case study | /projects/search-results-consistency/index.html",
+        "directUrl": "/projects/search-results-consistency/index.html"
       },
       "73": {
         "title": "Wuqu Brand Identity",
@@ -4993,6 +4874,14 @@
         "text": "",
         "credits": "",
         "links": ""
+      },
+      "89": {
+        "title": "UI Icons",
+        "year": "",
+        "text": "A collection of 873 interface icons across 20 categories. Browse the set, search by name, and inspect each icon on its pixel grid.",
+        "credits": "",
+        "links": "Browse icons | /projects/ui-icons/index.html",
+        "directUrl": "/projects/ui-icons/index.html"
       }
     },
     "tiles": {
@@ -5111,7 +5000,8 @@
       },
       "72": {
         "label": "Search Results Consistency",
-        "year": ""
+        "year": "",
+        "directUrl": "/projects/search-results-consistency/index.html"
       },
       "73": {
         "label": "Wuqu Brand Identity",
@@ -5168,6 +5058,13 @@
       "87": {
         "label": "",
         "year": ""
+      },
+      "89": {
+        "label": "UI Icons",
+        "year": "",
+        "directUrl": "/projects/ui-icons/index.html",
+        "image": "/projects/ui-icons/cover.webp",
+        "ratio": 1
       }
     },
     "email": "liyunlong625188@gmail.com",

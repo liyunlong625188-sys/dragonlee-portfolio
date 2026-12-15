@@ -191,7 +191,8 @@
       "year": "",
       "text": "Typography, visual hierarchy and spacing principles for a more consistent, scannable search results experience.",
       "credits": "",
-      "links": ""
+      "links": "Read case study | /projects/search-results-consistency/index.html",
+      "directUrl": "/projects/search-results-consistency/index.html"
     },
     "73": {
       "title": "Wuqu Brand Identity",
@@ -290,6 +291,14 @@
       "text": "",
       "credits": "",
       "links": ""
+    },
+    "89": {
+      "title": "UI Icons",
+      "year": "",
+      "text": "A collection of 873 interface icons across 20 categories. Browse the set, search by name, and inspect each icon on its pixel grid.",
+      "credits": "",
+      "links": "Browse icons | /projects/ui-icons/index.html",
+      "directUrl": "/projects/ui-icons/index.html"
     }
   },
   "tiles": {
@@ -408,7 +417,8 @@
     },
     "72": {
       "label": "Search Results Consistency",
-      "year": ""
+      "year": "",
+      "directUrl": "/projects/search-results-consistency/index.html"
     },
     "73": {
       "label": "Wuqu Brand Identity",
@@ -465,6 +475,13 @@
     "87": {
       "label": "",
       "year": ""
+    },
+    "89": {
+      "label": "UI Icons",
+      "year": "",
+      "directUrl": "/projects/ui-icons/index.html",
+      "image": "/projects/ui-icons/cover.webp",
+      "ratio": 1
     }
   },
   "email": "liyunlong625188@gmail.com",

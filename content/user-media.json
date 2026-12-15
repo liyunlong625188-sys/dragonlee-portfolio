@@ -11116,13 +11116,13 @@
           "-png"
         ]
       },
-      "detailRatio": "Original full-width continuous reading sections",
+      "detailRatio": "Original continuous single-page artwork at 1920 × 22627",
       "rendering": {
         "engine": "Poppler pdftoppm",
         "width": 1920,
         "height": 22627,
         "format": "PNG",
-        "pages": "Complete single-page document divided at nearby blank rows for legible gallery reading, without missing or repeated rows",
+        "pages": "The website uses the full single-page PNG. The 21 original gallery sections are preserved as source records.",
         "originalSourcePreserved": true
       },
       "outputs": [
@@ -11396,7 +11396,8 @@
         "fit": "contain",
         "originalImageRatio": "16:9",
         "originalPixelsPreserved": true
-      }
+      },
+      "page": "/projects/search-results-consistency/index.html"
     },
     {
       "projectId": 73,
@@ -12113,6 +12114,96 @@
           "bytes": 195504,
           "sha256": "fc36cb3dd3488d51f43c3966ce597f64c1633775c767c9ab42e0f4893a037357",
           "video": false
+        }
+      ]
+    },
+    {
+      "projectId": 89,
+      "source": "Figma / UI Icons / Line Icons / Icons",
+      "sourceNode": "101:1778",
+      "type": "direct-interactive-h5-project",
+      "title": "UI Icons",
+      "year": "",
+      "page": "/projects/ui-icons/index.html",
+      "openInNewTab": false,
+      "tileRatio": 1,
+      "coverSource": "25 icons from the collection",
+      "coverNodes": [
+        2301,
+        3348,
+        3734,
+        2933,
+        2285,
+        3164,
+        3796,
+        4893,
+        4382,
+        2977,
+        4750,
+        5195,
+        4096,
+        4010,
+        3837,
+        3928,
+        4525,
+        3381,
+        3282,
+        4692,
+        3726,
+        3587,
+        2957,
+        4922,
+        4832
+      ],
+      "outputs": [
+        {
+          "order": 1,
+          "path": "projects/ui-icons/cover.webp",
+          "bytes": 19122,
+          "sha256": "e2556662a256ef1eb65120d6275f52369a52a59721fbe595072f61ba3e28617b",
+          "width": 1440,
+          "height": 1440
+        }
+      ],
+      "categoryCount": 20,
+      "iconCount": 873,
+      "svgFiles": 866,
+      "svgSetSha256": "9c697eaa03642e1d784467db2ddbd85a47d89264c25b18b29e75641f2aed6563",
+      "resources": [
+        {
+          "path": "projects/ui-icons/catalog.js",
+          "bytes": 39887,
+          "sha256": "0ad2211bcdc8eb4fd3901e4ac81d40a0d5cd4cf01f82160861af048d03deec97"
+        },
+        {
+          "path": "projects/ui-icons/icons.css",
+          "bytes": 11059,
+          "sha256": "be976eead20cd0615c087d4fd8065c2b3d022fe22b50d835e5e2929c0ebd18de"
+        },
+        {
+          "path": "projects/ui-icons/icons.js",
+          "bytes": 12899,
+          "sha256": "5932f028da21ecf02d2d656ad236dda53375e35103c670d6df449000ad617fef"
+        },
+        {
+          "path": "projects/ui-icons/index.html",
+          "bytes": 4080,
+          "sha256": "166a7401e55611c929956ce701e92ddbbb569fcbc42b9f0f83c5ff83b7dddccf"
+        },
+        {
+          "path": "projects/ui-icons/inter-600.woff2",
+          "bytes": 24452,
+          "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+        },
+        {
+          "path": "projects/ui-icons/inter-LICENSE.txt",
+          "bytes": 4477,
+          "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+        },
+        {
+          "path": "projects/ui-icons/svg-source.js",
+          "bytes": 1032,
+          "sha256": "8ceac3039748206499139c8b38733b3216c590bfd8119d2bdf554556604b5bd8"
         }
       ]
     }
